@@ -1,0 +1,83 @@
+# Renders one video for content-factory. The app starts this run with the
+# video's id and a one-time code; both are visible to anyone because the repo
+# is public, so the package and the result travel only with RENDER_SECRET.
+#
+# Repo secrets (Settings > Secrets and variables > Actions):
+#   RENDER_APP_URL  the app's https address, e.g. https://app.example.com
+#   RENDER_SECRET   the same value as GITHUB_RENDER_SECRET in the app's .env
+name: Render video
+
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: Video id from content-factory
+        required: true
+      code:
+        description: One-time code of this render
+        required: true
+      composition:
+        description: Remotion composition
+        required: false
+        default: Paket
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-${{ inputs.video }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      VIDEO: ${{ inputs.video }}
+      CODE: ${{ inputs.code }}
+      COMPOSITION: ${{ inputs.composition }}
+      RENDER_APP_URL: ${{ secrets.RENDER_APP_URL }}
+      RENDER_SECRET: ${{ secrets.RENDER_SECRET }}
+    steps:
+      - name: Check inputs
+        run: |
+          [[ "$VIDEO" =~ ^[0-9a-f-]{36}$ ]] || { echo "Video id tidak valid"; exit 1; }
+          [[ "$CODE" =~ ^[A-Za-z0-9]{40}$ ]] || { echo "Kode tidak valid"; exit 1; }
+          [[ "$COMPOSITION" =~ ^[A-Za-z0-9-]+$ ]] || { echo "Composition tidak valid"; exit 1; }
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Fetch package
+        run: |
+          curl -fsS --retry 3 -H "Authorization: Bearer $RENDER_SECRET" -H "Accept: application/json" \
+            "$RENDER_APP_URL/render-jobs/$VIDEO/package?code=$CODE" -o paket.zip
+          mkdir -p kerja && unzip -q paket.zip -d kerja
+          PROPS=$(ls kerja/*/remotion-props.json | head -n 1)
+          echo "PROPS=$PROPS" >> "$GITHUB_ENV"
+
+      - name: Render
+        run: npx remotion render src/index.ts "$COMPOSITION" out/video.mp4 --props="$PROPS" --public-dir=kerja --log=error
+
+      - name: Send video back
+        run: |
+          curl -fsS --retry 3 -X POST -H "Authorization: Bearer $RENDER_SECRET" -H "Accept: application/json" \
+            -F "code=$CODE" -F "video=@out/video.mp4;type=video/mp4" \
+            "$RENDER_APP_URL/render-jobs/$VIDEO/result"
+
+      - name: Report failure
+        if: failure()
+        run: |
+          curl -sS -X POST -H "Authorization: Bearer $RENDER_SECRET" -H "Accept: application/json" \
+            -F "code=$CODE" -F "error=Run ${{ github.run_id }} gagal. Lihat tab Actions di repo motion." \
+            "$RENDER_APP_URL/render-jobs/$VIDEO/failed" || true
+
+      - name: Clean up
+        if: always()
+        run: rm -rf kerja paket.zip out
