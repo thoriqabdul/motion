@@ -169,5 +169,30 @@
     }
    ]
   }
- ]
+ ],
+ "thumbnail": {
+  "teks": "LAHIR|*TANPA BAPAK*",
+  "latar": "kandang",
+  "waktu": "malam",
+  "sorot": {
+   "ke": "t",
+   "bentuk": "panah"
+  },
+  "el": [
+   {
+    "id": "ibu",
+    "hewan": "komodo",
+    "x": 300,
+    "aksi": "kaget"
+   },
+   {
+    "id": "t",
+    "benda": "telur",
+    "x": 760,
+    "ukuran": 1.9,
+    "menetas": 0.62,
+    "mata": "kaget"
+   }
+  ]
+ }
 }

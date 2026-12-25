@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Pakai:
   python3 render.py cek   reels.json lembar.png    lihat dua frame per adegan dulu
-  python3 render.py video reels.json hasil.mp4     render penuh
+  python3 render.py video reels.json hasil.mp4     render penuh, sekaligus thumbnail hasil.png
+  python3 render.py thumb reels.json hasil.png     thumbnail saja (--lebar menambah versi 16:9)
 Pilihan: --suara vo.mp3  --kata kata.json  --backsound lagu.mp3  --library library.json  --bisu (tanpa musik dan efek)
 File dengan nama sama di folder JSON dipakai otomatis: reels.mp3 (voiceover), reels.kata.json, reels.backsound.mp3.
 Tanpa file voiceover, subtitle tidak ditampilkan."""
@@ -100,6 +101,13 @@ def main():
     data, bahan, suara = baca(jsonf); tmp = tempfile.mkdtemp()
     with sync_playwright() as p:
         b, g = buka(p); r = siapkan(g, data, bahan); total = r['total']; adegan = r['adegan']
+        def thumb(dasar):
+            for w, h, akhir in [(1080, 1920, '.png')] + ([(1280, 720, '-16x9.png')] if '--lebar' in sys.argv or data.get('thumbnailLebar') else []):
+                open(dasar + akhir, 'wb').write(base64.b64decode(g.evaluate(f'foto({w},{h})'))); print('thumbnail:', dasar + akhir)
+        if mode == 'thumb':
+            thumb(os.path.splitext(keluar)[0]); b.close(); return
+        if mode == 'video':
+            thumb(os.path.splitext(keluar)[0])
         if mode == 'cek':
             W = []; m = 0
             for a in adegan:

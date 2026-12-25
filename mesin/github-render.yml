@@ -2,7 +2,7 @@
 # Isi repo: folder mesin/ (dari skill ini) dan folder reels/ berisi:
 #   video-1.json, lalu kalau pakai voiceover video-1.mp3 (video-1.kata.json boleh ada, kalau tidak dibuat otomatis),
 #   video-1.backsound.mp3 kalau punya lagu sendiri, serta library.json. Push bersamaan.
-# Tiap JSON yang di-push ke reels/ dirender, hasilnya ada di tab Actions sebagai artifact.
+# Tiap JSON yang di-push ke reels/ dirender, hasilnya (MP4 dan thumbnail PNG) ada di tab Actions sebagai artifact.
 name: Render reels
 on:
   push:
@@ -12,6 +12,9 @@ on:
       file:
         description: 'File JSON, contoh reels/video-1.json'
         required: true
+      mode:
+        description: 'video (sekalian thumbnail) atau thumb (thumbnail saja)'
+        default: video
 permissions:
   contents: read
 jobs:
@@ -32,6 +35,7 @@ jobs:
       - name: Render
         env:
           FILE: ${{ inputs.file }}
+          MODE: ${{ inputs.mode }}
           SEBELUM: ${{ github.event.before }}
         run: |
           mkdir -p hasil
@@ -40,11 +44,13 @@ jobs:
           fi
           while IFS= read -r f; do
             case "$f" in ''|*.kata.json|*library.json) continue;; esac
-            python3 mesin/render.py video "$f" "hasil/$(basename "$f" .json).mp4" < /dev/null
+            n="hasil/$(basename "$f" .json)"
+            if [ "$MODE" = thumb ]; then python3 mesin/render.py thumb "$f" "$n.png" < /dev/null
+            else python3 mesin/render.py video "$f" "$n.mp4" < /dev/null; fi
           done < daftar.txt
       - uses: actions/upload-artifact@v4
         with:
           name: video
-          path: hasil/*.mp4
+          path: hasil/*
           if-no-files-found: error
           retention-days: 7
