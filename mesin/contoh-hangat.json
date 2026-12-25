@@ -1,0 +1,173 @@
+{
+ "gaya": "hangat",
+ "adegan": [
+  {
+   "bagian": "hook",
+   "vo": "Tau nggak sih, ada *komodo* betina yang punya anak tanpa *pejantan?*",
+   "latar": "kandang",
+   "judul": {
+    "teks": "TANPA|*PEJANTAN?!*",
+    "saat": "tanpa"
+   },
+   "kamera": {
+    "ke": "t2",
+    "zoom": 1.4,
+    "saat": "punya"
+   },
+   "el": [
+    {
+     "id": "ibu",
+     "hewan": "komodo",
+     "x": 235,
+     "dari": 30,
+     "ukuran": 0.92
+    },
+    {
+     "id": "t1",
+     "benda": "telur",
+     "x": 650
+    },
+    {
+     "id": "t3",
+     "benda": "telur",
+     "x": 850
+    },
+    {
+     "id": "t2",
+     "benda": "telur",
+     "x": 750,
+     "y": 1316,
+     "ukuran": 1.15,
+     "menetas": 0
+    },
+    {
+     "id": "t2",
+     "menetas": 1,
+     "saat": "anak",
+     "lama": 1.3
+    },
+    {
+     "id": "ayah",
+     "hewan": "komodo",
+     "x": 960,
+     "ukuran": 0.85,
+     "hadap": -1,
+     "siluet": 1,
+     "lapis": "belakang",
+     "saat": "tanpa"
+    },
+    {
+     "id": "ayah",
+     "hapus": true,
+     "hilang": "debu",
+     "saat": "pejantan",
+     "lama": 0.9
+    }
+   ]
+  },
+  {
+   "bagian": "janji",
+   "vo": "Anehnya lagi, anak kayak gini / selalu punya satu *kesamaan.*",
+   "kamera": {
+    "ke": "t2",
+    "zoom": 1.35
+   },
+   "el": [
+    {
+     "id": "ibu",
+     "aksi": "menunduk"
+    },
+    {
+     "id": "t1",
+     "menetas": 1,
+     "saat": "anak",
+     "lama": 1.2,
+     "tanda": "?"
+    },
+    {
+     "id": "t3",
+     "menetas": 1,
+     "saat": "gini",
+     "lama": 1.2,
+     "tanda": "?"
+    },
+    {
+     "id": "t2",
+     "tanda": "?",
+     "saat": "kesamaan"
+    }
+   ]
+  },
+  {
+   "bagian": "bukti",
+   "vo": "Namanya Flora, dari kebun binatang di *Inggris.*",
+   "globe": {
+    "lat": 53.2,
+    "lon": -2.9,
+    "nama": "Inggris",
+    "negara": "United Kingdom"
+   }
+  },
+  {
+   "bagian": "isi",
+   "vo": "Dia belum pernah ketemu *pejantan* sekali pun. Tapi tahun 2006, Flora malah bertelur.",
+   "latar": "kandang",
+   "el": [
+    {
+     "id": "ibu",
+     "hewan": "komodo",
+     "x": 430,
+     "aksi": "bingung",
+     "tanda": "FLORA"
+    },
+    {
+     "id": "ibu",
+     "aksi": "kaget",
+     "tanda": "!",
+     "saat": "malah"
+    },
+    {
+     "id": "a",
+     "benda": "telur",
+     "x": 790,
+     "saat": "bertelur"
+    },
+    {
+     "id": "b",
+     "benda": "telur",
+     "x": 890,
+     "saat": "bertelur",
+     "tambah": 0.15
+    }
+   ]
+  },
+  {
+   "bagian": "isi",
+   "vo": "Makanya DNA-nya *dites.* Hasilnya, nggak ada jejak bapak sama sekali.",
+   "latar": "lab",
+   "judul": {
+    "teks": "JEJAK BAPAK:|*NOL*",
+    "saat": "nggak"
+   },
+   "el": [
+    {
+     "id": "dna",
+     "benda": "dna",
+     "x": 420,
+     "ukuran": 1.3
+    },
+    {
+     "id": "o",
+     "orang": "pikir",
+     "x": 800,
+     "hadap": -1
+    },
+    {
+     "id": "o",
+     "orang": "kaget",
+     "saat": "nggak"
+    }
+   ]
+  }
+ ]
+}

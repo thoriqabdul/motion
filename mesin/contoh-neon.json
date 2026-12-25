@@ -1,0 +1,15 @@
+{
+  "gaya": "neon",
+  "judul": "Cepat Menyimpulkan vs Cari Tahu Dulu",
+  "adegan": [
+    {"bagian":"hook","detik":3.5,"latar":"kamar","teks":"SAME ROOM.|SAME *SHADOW.*","el":[{"id":"mantel","benda":"mantel","x":560,"ukuran":0.9},{"id":"kiri","orang":"diam","x":250},{"id":"kanan","orang":"diam","x":860,"hadap":-1,"topi":true,"mantel":true}]},
+    {"bagian":"isi","detik":4,"teks":"WHAT IF|IT MOVED?","el":[{"id":"kiri","orang":"kaget"},{"id":"bayang","benda":"monster","x":560,"ukuran":0.62,"lapis":"dinding","gerak":"denyut","tunda":0.3,"lama":1.6},{"id":"kanan","orang":"pikir","tunda":0.8}]},
+    {"bagian":"isi","detik":4,"teks":"WHAT IF IT'S|*COMING?*","guncang":true,"el":[{"id":"kiri","orang":"takut","x":215},{"id":"bayang","ukuran":0.95,"lama":2.2}]},
+    {"bagian":"isi","detik":4,"teks":"ONE WENT|TO CHECK.","el":[{"id":"kanan","orang":"diam","x":1330,"tunda":0.3}]},
+    {"bagian":"isi","detik":4,"teks":"ONE KEPT|*GUESSING.*","cahaya":0.28,"guncang":true,"tundaTeks":0.9,"kamera":{"x":440,"y":1040,"zoom":1.16},"el":[{"id":"kiri","orang":"meringkuk","tunda":0.4},{"id":"bayang","ukuran":1.04,"lama":2.4}]},
+    {"bagian":"isi","detik":2.5,"cahaya":0.12,"kamera":{"x":330,"y":1130,"zoom":1.42}},
+    {"bagian":"twist","detik":4.5,"teks":"IT WAS|A COAT.","tundaTeks":2.7,"cahaya":0.5,"kamera":{"x":540,"y":1000,"zoom":1.04},"el":[{"id":"kanan","orang":"tunjuk","x":880,"lama":1.7,"senter":1},{"id":"bayang","ukuran":0.4,"hapus":true,"tunda":1.75,"lama":0.9}]},
+    {"bagian":"isi","detik":4,"teks":"HE NEVER|LOOKED.","cahaya":0.7,"suasana":0.45,"el":[{"id":"kiri","orang":"pikir","x":300,"tunda":0.5}]},
+    {"bagian":"akhir","detik":4.5,"teks":"CHECK FIRST.|PANIC LATER.","cahaya":1,"suasana":1,"el":[{"id":"kiri","orang":"angkat","warna":"putih","tunda":0.3},{"id":"kanan","warna":"putih"}]}
+  ]
+}

@@ -1,0 +1,7 @@
+<!DOCTYPE html><meta charset="utf-8"><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script src="neon.js"></script><script src="cerita.js"></script><script>
+const cv=document.getElementById('c'),g=cv.getContext('2d');let D,B={},M;
+const muat=u=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y(i);i.onerror=()=>n(new Error('gambar tidak ada: '+u));i.src=u});
+window.siap=async(d,b)=>{D=d;M=!d.gaya||d.gaya==='hangat'?Cerita:Neon;const f=await Promise.all(['MesinNeon','M2'].map(n=>new FontFace(n,'url(Montserrat.ttf)',{weight:'100 900'}).load()));f.forEach(x=>document.fonts.add(x));
+B={dunia:b.dunia||null};if(b.logo)B.logo=await muat(b.logo);for(const n in b.gambar||{})B[n]=await muat(b.gambar[n]);const salah=M.periksa(d);if(salah.length)return{salah};const total=M.total(d);return{salah,total,adegan:d.adegan.map(a=>({bagian:a.bagian,detik:a.detik,el:a.el||[],judul:a.judul,teks:a.teks,guncang:a.guncang,suasana:a.suasana,latar:a.latar,globe:a.globe,cuaca:a.cuaca,bunyi:a.bunyi,tundaTeks:a.tundaTeks}))}};
+window.shot=t=>{M.gambar(g,t,D,B);return cv.toDataURL('image/jpeg',.93).slice(23)};
+</script></body>
