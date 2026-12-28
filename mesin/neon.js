@@ -248,7 +248,10 @@
   const kamera = (h, k) => { const a = h.a.kamera; if (a) return [a.x ?? 540, a.y ?? 1000, (a.zoom ?? 1.06) * mix(1, 1.035, k)]; return [540, 1000, mix(1.03, 1.075, k)]; };
 
   // ---------- satu frame ----------
+  // gaya ini selalu tanpa voiceover: gambar saja, tanpa tulisan dan angka, kecuali diminta lewat teksLayar
+  function tanpaTeks(d) { if (d && d.teksLayar !== true) (d.adegan || []).forEach((a) => { delete a.teks; (a.el || []).forEach((e) => { delete e.persen; }); }); return d; }
   function gambar(c, t, data) {
+    tanpaTeks(data);
     LB = data.latarBaru || {};
     const ds = GAYA[data.gaya] || NEON; M = data.tema ? { ...ds, ...data.tema, warna: { ...ds.warna, ...(data.tema.warna || {}) } } : ds; WARNA = M.warna; const gy = JSON.stringify([data.gaya, data.tema]); if (simpan.gaya !== gy) { for (const n in simpan) if (n.startsWith('teks:')) delete simpan[n]; simpan.gaya = gy; }
     const { hasil } = susun(data); let i = hasil.length - 1; while (i > 0 && t < hasil[i].mulai - 1e-6) i--;
@@ -294,6 +297,7 @@
   }
 
   const periksa = (data) => {
+    tanpaTeks(data);
     const s = [], LT = ['kamar', 'kota', 'panggung', ...Object.keys(data.latarBaru || {})];
     if (!Array.isArray(data.adegan) || !data.adegan.length) return ['tidak ada adegan'];
     if (data.gaya && !GAYA[data.gaya]) s.push(`gaya "${data.gaya}" tidak ada, pilih: ${Object.keys(GAYA).join(', ')}`);
@@ -311,5 +315,5 @@
   };
   // dipakai cerita.js: orang kartun dan bentuk benda
   const orangKartun = (c, o, t) => { const lama = M; M = o.bentuk === 'stikman' ? (o.warna ? GAYA.neon : GAYA.noir) : GAYA.kartun; WARNA = M.warna; const r = orang(c, { warna: o.warna || 'merah', senter: 0, jalan: 0, k: 1, p0: o.orang, tampak: 1, hadap: 1, ukuran: 1, ...o }, t, 'badan'); M = lama; WARNA = M.warna; return r; };
-  akar.Neon = { orangKartun, BENTUK: BENDA, GAYA: Object.keys(GAYA), gambar, periksa, total: (d) => susun(d).total, POSE: Object.keys(POSE), BENDA: Object.keys(BENDA), W, H };
+  akar.Neon = { orangKartun, BENTUK: BENDA, GAYA: Object.keys(GAYA), gambar, periksa, total: (d) => susun(tanpaTeks(d)).total, POSE: Object.keys(POSE), BENDA: Object.keys(BENDA), W, H };
 })(globalThis);

@@ -269,7 +269,7 @@
   // data.kata = [{k:'komodo', m:1.2, s:1.6}, ...] dari transkripsi suara (detik). Tanpa itu, waktunya diperkirakan.
   function siapkan(data) {
     if (data._siap) return data;
-    if (data.mode === 'tanpa-naskah') data.adegan.forEach((a) => { delete a.vo; });
+    if (data.mode === 'tanpa-naskah') data.adegan.forEach((a) => { delete a.vo; if (data.teksLayar === true) return; delete a.judul; if (a.globe) delete a.globe.nama; (a.el || []).forEach((e) => { delete e.tanda; }); }); // tanpa voiceover: gambar saja, tanpa tulisan
     const vo = data.adegan.some((a) => a.vo);
     if (vo) {
       const K = []; data.adegan.forEach((a, i) => { (a.vo || '').split(/\s+/).filter(Boolean).forEach((w) => { if (/^\/+$/.test(w)) { if (K.length) K[K.length - 1].jeda = (K[K.length - 1].jeda || 0) + (w.length > 1 ? 0.6 : 0.3); return; } K.push({ i, asli: w.replace(/\*/g, ''), k: bersih(w), kunci: /\*/.test(w) }); }); });
