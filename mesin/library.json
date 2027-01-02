@@ -1,1 +1,14 @@
-{"akun": {}, "hewan": {}, "benda": {}, "latar": {}, "gambar": {}, "bunyi": {}}
+{
+ "akun": {
+  "Mindset Issue": {
+   "gaya": "dua-sisi",
+   "mode": "tanpa-naskah",
+   "bahasa": "en"
+  }
+ },
+ "hewan": {},
+ "benda": {},
+ "latar": {},
+ "gambar": {},
+ "bunyi": {}
+}

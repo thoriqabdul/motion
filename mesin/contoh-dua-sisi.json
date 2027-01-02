@@ -1,0 +1,22 @@
+{"gaya":"dua-sisi","mode":"tanpa-naskah","detik":15,"hari":8,"menang":11.2,"judul":"You keep digging up your own seed",
+"cerita":"Dua orang menanam benih yang sama, yang atas menggali terus sampai benihnya mati, yang bawah menyiram dan menunggu sampai jadi pohon.",
+"maksud":"Hasil butuh waktu, dan mengeceknya terus malah merusaknya.",
+"sisi":[
+{"label":"Impatient","tanah":true,"gerak":[
+ {"id":"lubang","benda":"lubang","x":655,"isi":0},{"id":"akar","benda":"akar","x":655,"y":-78,"isi":0},{"x":530,"pose":"pegang"},{"id":"benih","benda":"benih","ikut":"tangan"},
+ {"id":"lubang","t":0.2,"isi":1},{"t":0.6,"pose":"jongkok"},{"id":"benih","t":0.75,"ikut":"","x":655,"y":-64,"lama":0.35},{"id":"lubang","t":1.1,"isi":0},{"t":1.3,"pose":"diam"},{"id":"akar","t":1.6,"isi":0.2,"lama":1},
+ {"t":2.6,"pose":"gali","efek":"tanah","lama":0.7},{"id":"lubang","t":2.6,"isi":1,"lama":0.7},{"id":"akar","t":2.9,"isi":0,"lama":0.4},{"t":3.3,"pose":"pegang"},{"id":"benih","t":3.3,"ikut":"tangan"},
+ {"t":4.2,"pose":"jongkok"},{"id":"benih","t":4.3,"ikut":"","x":655,"y":-64},{"id":"lubang","t":4.5,"isi":0},{"t":4.7,"pose":"diam"},{"id":"akar","t":4.8,"isi":0.18,"lama":0.6},
+ {"t":5.4,"pose":"gali","efek":"tanah","lama":0.6},{"id":"lubang","t":5.4,"isi":1,"lama":0.6},{"id":"akar","t":5.6,"isi":0,"lama":0.4},{"t":6,"pose":"pegang"},{"id":"benih","t":6,"ikut":"tangan"},
+ {"t":6.7,"pose":"jongkok"},{"id":"benih","t":6.8,"ikut":"","x":655,"y":-64},{"id":"lubang","t":7,"isi":0},{"t":7.2,"pose":"diam"},
+ {"t":7.8,"pose":"gali","efek":"tanah","lama":0.6},{"id":"lubang","t":7.8,"isi":1,"lama":0.6},{"id":"benih","t":8.2,"warna":"mati"},{"t":8.4,"pose":"pegang"},{"id":"benih","t":8.4,"ikut":"tangan"},
+ {"t":9,"pose":"lempar"},{"id":"benih","t":9.1,"ikut":"","x":850,"y":10,"putar":400,"lengkung":60,"lama":0.6},{"t":9.6,"pose":"diam"},{"t":10.1,"pose":"duduk","lamaPose":0.6}]},
+{"label":"Patient","tanah":true,"gerak":[
+ {"id":"lubang","benda":"lubang","x":655,"isi":0},{"id":"akar","benda":"akar","x":655,"y":-72,"isi":0},{"id":"pohon","benda":"pohon","x":655,"isi":0},{"x":530,"pose":"pegang"},{"id":"benih","benda":"benih","ikut":"tangan"},
+ {"id":"lubang","t":0.2,"isi":1},{"t":0.6,"pose":"jongkok"},{"id":"benih","t":0.75,"ikut":"","x":655,"y":-64,"lama":0.35},{"id":"lubang","t":1.1,"isi":0},{"t":1.3,"pose":"diam"},{"id":"akar","t":1.7,"isi":1,"lama":7},
+ {"t":2.1,"pose":"siram"},{"id":"gembor","benda":"gembor","t":2.1,"ikut":"tangan","x":-6,"putar":29},{"t":3.3,"pose":"diam"},{"id":"gembor","t":3.3,"hapus":true},
+ {"t":4.3,"pose":"siram"},{"id":"gembor2","benda":"gembor","t":4.3,"ikut":"tangan","x":-6,"putar":29},{"t":5.3,"pose":"diam"},{"id":"gembor2","t":5.3,"hapus":true},
+ {"t":6.2,"pose":"siram"},{"id":"gembor3","benda":"gembor","t":6.2,"ikut":"tangan","x":-6,"putar":29},{"t":7,"pose":"diam"},{"id":"gembor3","t":7,"hapus":true},
+ {"id":"pohon","t":7.7,"isi":1,"lama":3.5,"bunyi":"ting"},{"id":"benih","t":8,"hapus":true},{"t":7.8,"pose":"kaget","lompat":30,"lama":0.4},{"t":8.4,"x":435,"hadap":1,"lama":1},{"t":9.5,"pose":"lihat","lamaPose":1},
+ {"id":"pohon","t":11,"buah":1,"lama":1.1,"bunyi":"pop"},{"t":11.3,"pose":"senang"}]}],
+"caption":{"shorts":{"judul":"You keep digging up your own seed","deskripsi":"Nothing on the surface doesn't mean nothing is growing. Which one are you right now, top or bottom?","tag":["#mindset","#patience","#discipline"]},"tiktok":"Which one are you right now, top or bottom? #mindset #patience #discipline","ig":"Nothing on the surface doesn't mean nothing is growing."},"sumber":[],"cek":[]}

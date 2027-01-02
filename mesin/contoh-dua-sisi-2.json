@@ -1,0 +1,20 @@
+{"gaya":"dua-sisi","mode":"tanpa-naskah","detik":14,"menang":10.6,"judul":"Same fall, different ending",
+"cerita":"Dua orang bersepeda ke bendera dan sama-sama jatuh karena batu, yang atas pergi meninggalkan sepedanya, yang bawah jatuh lagi, mencoba lagi, lalu melompati batu dan sampai.",
+"maksud":"Yang sampai bukan yang tidak pernah jatuh, tapi yang mencoba lagi.",
+"sisi":[
+{"label":"Quit","gerak":[
+ {"id":"bendera","benda":"bendera","x":890},{"id":"batu","benda":"bola","x":560,"ukuran":0.42,"warna":"#8a8f99"},
+ {"x":170,"y":46,"pose":"kayuh"},{"id":"sepeda","benda":"sepeda","ikut":"badan","y":-46,"lapis":"belakang"},
+ {"t":0.4,"x":480,"lama":1.3},{"id":"sepeda","t":1.7,"ikut":"","x":470,"y":122,"putar":170,"lama":0.35,"bunyi":"dentum"},{"t":1.7,"x":655,"y":0,"pose":"jatuh","lengkung":60,"lama":0.45,"efek":"debu"},
+ {"t":3.2,"pose":"duduk","tanda":"IT HURTS"},{"t":4.9,"pose":"sedih","tanda":""},{"t":5.5,"x":-160,"lama":3.6}]},
+{"label":"Retry","gerak":[
+ {"id":"bendera","benda":"bendera","x":890},{"id":"batu","benda":"bola","x":560,"ukuran":0.42,"warna":"#8a8f99"},
+ {"x":170,"y":46,"pose":"kayuh"},{"id":"sepeda","benda":"sepeda","ikut":"badan","y":-46,"lapis":"belakang"},
+ {"t":0.4,"x":480,"lama":1.3},{"id":"sepeda","t":1.7,"ikut":"","x":470,"y":122,"putar":170,"lama":0.35,"bunyi":"dentum"},{"t":1.7,"x":655,"y":0,"pose":"jatuh","lengkung":60,"lama":0.45,"efek":"debu"},
+ {"t":3,"pose":"diam","tanda":"AGAIN"},{"t":3.4,"x":170,"lama":0.9},{"id":"sepeda","t":3.6,"putar":0,"y":0,"x":170,"lama":0.8},{"t":4.4,"y":46,"pose":"kayuh","hadap":1,"tanda":"","lama":0.25},{"id":"sepeda","t":4.7,"ikut":"badan","x":0,"y":-46},
+ {"t":4.8,"x":490,"lama":1},{"id":"sepeda","t":5.8,"ikut":"","x":480,"y":122,"putar":170,"lama":0.35,"bunyi":"dentum"},{"t":5.8,"x":665,"y":0,"pose":"jatuh","lengkung":90,"lama":0.45,"efek":"debu"},
+ {"t":6.8,"pose":"diam","tanda":"AGAIN"},{"t":7.1,"x":170,"lama":0.8},{"id":"sepeda","t":7.2,"putar":0,"y":0,"x":170,"lama":0.7},{"t":7.9,"y":46,"pose":"kayuh","hadap":1,"tanda":"","lama":0.25},{"id":"sepeda","t":8.1,"ikut":"badan","x":0,"y":-46},
+ {"t":8.3,"x":440,"lama":0.8},{"t":9.1,"x":690,"lengkung":120,"lama":0.7,"efek":"debu","bunyi":"naik"},{"t":9.8,"x":800,"lama":0.6},
+ {"t":10.5,"pose":"senang"}]}],
+"thumbnail":{"t":9.45},
+"caption":{"shorts":{"judul":"Same fall, different ending","deskripsi":"Both of them fell. Only one went again. What are you retrying this year?","tag":["#mindset","#nevergiveup","#discipline"]},"tiktok":"What are you retrying this year? #mindset #nevergiveup #discipline","ig":"Both of them fell. Only one went again."},"sumber":[],"cek":[]}

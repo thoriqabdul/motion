@@ -1,0 +1,352 @@
+{
+ "gaya": "hangat",
+ "mode": "tanpa-naskah",
+ "musik": "haru",
+ "judul": "Ngamuk vs tarik napas",
+ "aksen": "#ffb347",
+ "cerita": "Dua orang menyusun kotak dan sama-sama jatuh satu, yang marah mengobrak-abrik semuanya, yang tenang tinggal menaruh satu kotak lagi.",
+ "tokoh": {
+  "bentuk": "chibi"
+ },
+ "adegan": [
+  {
+   "bagian": "hook",
+   "detik": 3.5,
+   "terlihat": "Dua orang menaruh kotak ketiga di tumpukan masing-masing.",
+   "latar": "polos",
+   "waktu": "malam",
+   "tempat": "KERJAAN HAMPIR BERES",
+   "el": [
+    {
+     "id": "r1",
+     "benda": "kotak",
+     "x": 340,
+     "ukuran": 0.7
+    },
+    {
+     "id": "r2",
+     "benda": "kotak",
+     "x": 340,
+     "y": 1193,
+     "ukuran": 0.7
+    },
+    {
+     "id": "b1",
+     "benda": "kotak",
+     "x": 860,
+     "ukuran": 0.7
+    },
+    {
+     "id": "b2",
+     "benda": "kotak",
+     "x": 860,
+     "y": 1193,
+     "ukuran": 0.7
+    },
+    {
+     "id": "merah",
+     "orang": "senang",
+     "x": 150,
+     "ukuran": 0.72,
+     "baju": "#e2574c"
+    },
+    {
+     "id": "biru",
+     "orang": "senang",
+     "x": 665,
+     "ukuran": 0.72,
+     "baju": "#3f7fd6"
+    },
+    {
+     "id": "r3",
+     "benda": "kotak",
+     "x": 340,
+     "y": 1088,
+     "ukuran": 0.7,
+     "tunda": 0.7
+    },
+    {
+     "id": "b3",
+     "benda": "kotak",
+     "x": 860,
+     "y": 1088,
+     "ukuran": 0.7,
+     "tunda": 1.5
+    }
+   ]
+  },
+  {
+   "bagian": "isi",
+   "detik": 3,
+   "terlihat": "Lantai bergetar, kotak paling atas keduanya jatuh.",
+   "guncang": true,
+   "tempat": "TIBA-TIBA JATUH",
+   "bunyi": {
+    "nama": "jatuh",
+    "tunda": 0.4
+   },
+   "el": [
+    {
+     "id": "r3",
+     "x": 480,
+     "y": 1298,
+     "putar": 90,
+     "tunda": 0.4,
+     "lama": 0.6
+    },
+    {
+     "id": "b3",
+     "x": 945,
+     "y": 1298,
+     "putar": 90,
+     "tunda": 0.4,
+     "lama": 0.6
+    },
+    {
+     "id": "merah",
+     "orang": "kaget",
+     "tunda": 0.7
+    },
+    {
+     "id": "biru",
+     "orang": "kaget",
+     "tunda": 0.7
+    }
+   ]
+  },
+  {
+   "bagian": "isi",
+   "detik": 3,
+   "terlihat": "Si merah marah sampai badannya bergetar.",
+   "kamera": {
+    "ke": "merah",
+    "zoom": 1.25
+   },
+   "bunyi": {
+    "nama": "geram",
+    "tunda": 0.4
+   },
+   "el": [
+    {
+     "id": "merah",
+     "orang": "angkat",
+     "wajah": "marah",
+     "gerak": "getar",
+     "tanda": "LAGI MARAH",
+     "warnaTanda": "#e23b2e",
+     "tunda": 0.3
+    }
+   ]
+  },
+  {
+   "bagian": "isi",
+   "detik": 3.5,
+   "terlihat": "Si merah mendorong tumpukannya sampai berantakan semua.",
+   "kamera": {
+    "ke": "merah",
+    "zoom": 1.12
+   },
+   "bunyi": {
+    "nama": "dentum",
+    "tunda": 0.9
+   },
+   "el": [
+    {
+     "id": "merah",
+     "orang": "dorong",
+     "wajah": "marah",
+     "x": 215,
+     "gerak": "",
+     "tunda": 0.2,
+     "lama": 0.6
+    },
+    {
+     "id": "r2",
+     "x": 425,
+     "y": 1193,
+     "putar": 12,
+     "tunda": 0.9,
+     "lama": 0.5
+    },
+    {
+     "id": "r1",
+     "x": 300,
+     "putar": 14,
+     "tunda": 0.9,
+     "lama": 0.5
+    },
+    {
+     "id": "r3",
+     "x": 375,
+     "tunda": 0.9,
+     "lama": 0.5
+    },
+    {
+     "id": "merah",
+     "orang": "roboh",
+     "wajah": "sedih",
+     "x": 60,
+     "hadap": 1,
+     "tanda": "",
+     "tunda": 2.1
+    }
+   ]
+  },
+  {
+   "bagian": "isi",
+   "detik": 3.5,
+   "terlihat": "Si biru diam, memejamkan mata, dan bernapas.",
+   "kamera": {
+    "ke": "biru",
+    "zoom": 1.25
+   },
+   "bunyi": {
+    "nama": "angin",
+    "tunda": 0.4
+   },
+   "el": [
+    {
+     "id": "biru",
+     "orang": "diam",
+     "wajah": "ulur",
+     "gerak": "denyut",
+     "tanda": "TARIK NAPAS DULU",
+     "warnaTanda": "#2f7fd6",
+     "tunda": 0.3
+    }
+   ]
+  },
+  {
+   "bagian": "isi",
+   "detik": 3.5,
+   "terlihat": "Si biru menaruh lagi satu kotak yang jatuh.",
+   "kamera": {
+    "ke": "biru",
+    "zoom": 1.12
+   },
+   "bunyi": {
+    "nama": "ding",
+    "tunda": 1.9
+   },
+   "el": [
+    {
+     "id": "biru",
+     "orang": "ulur",
+     "wajah": "ulur",
+     "gerak": "",
+     "tanda": "BENERIN SATU",
+     "tunda": 0.2
+    },
+    {
+     "id": "b3",
+     "x": 860,
+     "y": 1088,
+     "putar": 0,
+     "tunda": 1,
+     "lama": 0.9
+    }
+   ]
+  },
+  {
+   "bagian": "twist",
+   "detik": 3.5,
+   "terlihat": "Tumpukan biru utuh, punya merah berantakan.",
+   "el": [
+    {
+     "id": "biru",
+     "orang": "senang",
+     "wajah": "senang",
+     "tanda": "BERES",
+     "warnaTanda": "#2fa866",
+     "tunda": 0.3,
+     "bunyi": "benar"
+    },
+    {
+     "id": "merah",
+     "orang": "duduk",
+     "wajah": "sedih",
+     "x": 120,
+     "hadap": 1,
+     "tanda": "BERANTAKAN",
+     "warnaTanda": "#e23b2e",
+     "tunda": 1.3,
+     "bunyi": "salah"
+    }
+   ]
+  },
+  {
+   "bagian": "akhir",
+   "detik": 4.5,
+   "terlihat": "Si merah menatap tumpukan rapi si biru, lalu mulai membereskan kotaknya.",
+   "judul": {
+    "teks": "MARAH SEBENTAR,|*BERESINNYA LAMA*",
+    "tunda": 0.4
+   },
+   "el": [
+    {
+     "id": "merah",
+     "orang": "pikir",
+     "tanda": "",
+     "tunda": 0.2
+    },
+    {
+     "id": "biru",
+     "tanda": "",
+     "tunda": 0.2
+    },
+    {
+     "id": "merah",
+     "orang": "dorong",
+     "wajah": "pikir",
+     "x": 160,
+     "tunda": 2,
+     "lama": 0.9
+    },
+    {
+     "id": "r1",
+     "x": 290,
+     "putar": 0,
+     "tunda": 2.3,
+     "lama": 0.8
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "teks": "SATU MARAH|*SEMUA HANCUR*",
+  "latar": "polos",
+  "waktu": "malam",
+  "el": [
+   {
+    "id": "m",
+    "orang": "angkat",
+    "wajah": "marah",
+    "x": 300,
+    "baju": "#e2574c"
+   },
+   {
+    "id": "k",
+    "benda": "kotak",
+    "x": 760,
+    "putar": 18,
+    "ukuran": 1.6
+   }
+  ]
+ },
+ "caption": {
+  "tiktok": "Pernah marah lima menit, beresinnya seharian? Kamu si merah atau si biru? #mindset #emosi #selfcontrol",
+  "shorts": {
+   "judul": "Marah sebentar, beresinnya lama",
+   "deskripsi": "Dua orang, masalahnya sama persis. Kamu biasanya yang merah atau yang biru?",
+   "tag": [
+    "#mindset",
+    "#emosi",
+    "#shorts"
+   ]
+  },
+  "ig": "Masalahnya sama. Yang beda cuma reaksinya."
+ },
+ "sumber": [],
+ "cek": [],
+ "maksud": "Marah cuma sebentar, tapi akibatnya lama dibereskan."
+}

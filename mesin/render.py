@@ -125,9 +125,12 @@ def main():
     if any([q.wait() for q in P]):
         sys.exit('render gagal')
     open(f'{tmp}/l.txt', 'w').write(''.join(f"file '{tmp}/p{i}.mp4'\n" for i in range(inti)))
-    hangat = data.get('gaya', 'hangat') == 'hangat'; bs = data.get('backsound'); bisu = '--bisu' in sys.argv; olah = None
+    dua = data.get('gaya') == 'dua-sisi'; hangat = data.get('gaya', 'hangat') == 'hangat'; bs = data.get('backsound'); bisu = '--bisu' in sys.argv; olah = None
     if bisu: bs = None
-    if not bisu and (hangat or not bs):  # musik bawaan dan efek; kalau ada backsound, yang dibuat hanya efeknya
+    if not bisu and dua:  # musik dan bunyi khusus dua sisi
+        olah = f'{tmp}/a.wav'; json.dump({**r['bunyi'], 'musik': 'tanpa' if bs else data.get('musik', 'tegang'), 'efek': data.get('efek', 1)}, open(f'{tmp}/w.json', 'w'))
+        subprocess.run([sys.executable, f'{SINI}/suara_dua.py', f'{tmp}/w.json', olah], check=True)
+    elif not bisu and (hangat or not bs):  # musik bawaan dan efek; kalau ada backsound, yang dibuat hanya efeknya
         olah = f'{tmp}/a.wav'; json.dump({'gaya': data.get('gaya', 'hangat'), 'musik': 'tanpa' if bs else data.get('musik', 'ceria'), 'efek': data.get('efek', 1), 'bunyi': data.get('bunyi', {}), 'adegan': adegan}, open(f'{tmp}/w.json', 'w'))
         subprocess.run([sys.executable, f'{SINI}/suara.py', f'{tmp}/w.json', olah], check=True)
     pudar = f'afade=t=out:st={max(0, total - 0.6):.2f}:d=0.6'; masuk = ['-f', 'concat', '-safe', '0', '-i', f'{tmp}/l.txt']; F = []; campur = []; no = 1
